@@ -1,0 +1,22 @@
+# 捞白今天吃什么 · Clash / mihomo 规则集（rule-provider）
+# 用法见同目录 README.md；behavior 必须是 classical。
+payload:
+  - DOMAIN-SUFFIX,vercel.com
+  - DOMAIN-SUFFIX,vercel.app
+  - DOMAIN-SUFFIX,vercel.sh
+  - DOMAIN-SUFFIX,now.sh
+  - DOMAIN-SUFFIX,turso.tech
+  - DOMAIN-SUFFIX,turso.io
+  - DOMAIN-SUFFIX,libsql.io
+  - DOMAIN-SUFFIX,github.com
+  - DOMAIN-SUFFIX,githubusercontent.com
+  - DOMAIN-SUFFIX,githubassets.com
+  - DOMAIN-SUFFIX,github.dev
+  - DOMAIN-SUFFIX,npmjs.org
+  - DOMAIN-SUFFIX,npmjs.com
+  - DOMAIN-SUFFIX,nodejs.org
+  - DOMAIN-SUFFIX,netlify.com
+  - DOMAIN-SUFFIX,netlify.app
+  - DOMAIN-SUFFIX,neon.tech
+  - DOMAIN-SUFFIX,supabase.co
+  - DOMAIN-SUFFIX,supabase.com

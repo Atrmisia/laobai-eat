@@ -1,0 +1,21 @@
+# 捞白今天吃什么 · 需要走代理的域名（纯域名列表）
+# 适合只接受“域名列表”的客户端：一行一个，子域名通常自动匹配。
+vercel.com
+vercel.app
+vercel.sh
+now.sh
+turso.tech
+turso.io
+libsql.io
+github.com
+githubusercontent.com
+githubassets.com
+github.dev
+npmjs.org
+npmjs.com
+nodejs.org
+netlify.com
+netlify.app
+neon.tech
+supabase.co
+supabase.com
