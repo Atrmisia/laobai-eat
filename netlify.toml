@@ -1,0 +1,9 @@
+# Netlify 部署配置（Next.js）
+# Netlify 检测到 Next.js 会自动挂载官方 runtime 插件，这里只需要声明构建方式和 Node 版本。
+
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
