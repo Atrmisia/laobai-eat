@@ -22,56 +22,7 @@
 
 规则：一个人每道题一票，结束前随时能改；不统计「实到人数」；只有一个公共空间，没有房间和群的概念。
 
-## 本地跑起来
 
-需要 Node 20+ 和 pnpm。
-
-```bash
-pnpm install
-pnpm dev
-```
-
-打开 http://localhost:3000 就能用。数据存在 `data/laobai.db`（SQLite 文件，第一次请求时自动建表），删掉这个文件就等于清空所有饭局。
-
-想验证生产模式：
-
-```bash
-pnpm build
-pnpm start
-```
-
-本地 http 下登录 cookie 不带 `Secure`，不用额外配环境变量。
-
-## 部署到公网（免费方案）
-
-前端用 **Vercel** 免费版，数据库用 **Turso** 免费版（托管的 libSQL，也就是 SQLite）。不配环境变量时程序会退回本地文件数据库，那种状态在 Vercel 上是不持久的，所以线上一定要接 Turso。
-
-### 1. 建一个 Turso 数据库
-
-用 Turso 网页控制台，或者装 CLI：
-
-```bash
-turso db create laobai
-turso db show laobai --url        # 记下 libsql:// 开头的地址
-turso db tokens create laobai     # 记下 token
-```
-
-### 2. 部署到 Vercel
-
-**不想装 Git（最快）**：在项目目录里跑 Vercel CLI，直接把当前文件夹传上去。
-
-```bash
-npx vercel@latest login          # 浏览器登录一次
-npx vercel@latest                # 首次部署，一路回车即可
-npx vercel@latest env add TURSO_DATABASE_URL production
-npx vercel@latest env add TURSO_AUTH_TOKEN production
-npx vercel@latest env add SESSION_SECRET production
-npx vercel@latest --prod         # 正式发布，拿到的域名就是公网地址
-```
-
-`SESSION_SECRET` 随便一串长随机字符即可，比如 `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` 的输出。
-
-**用 GitHub 自动部署**：把代码推到 GitHub，在 Vercel 里 Import 这个仓库（框架自动识别为 Next.js），然后在 Environment Variables 里加上面三个变量，点 Deploy。以后 push 就自动发布。
 
 | 变量 | 值 |
 | --- | --- |
@@ -121,8 +72,4 @@ scripts/             smoke.mjs、shots.mjs
 data/                本地数据库（git 忽略）
 ```
 
-## 一些取舍
 
-- 登录只是「报个昵称」，没有验证；昵称相同就视为同一个人，适合熟人小群；链接泄露出去，别人也能用任意昵称投一票。
-- 题目和选项是写死的，发起时不能改——群里那套梗和地点本来就固定，改 `lib/questions.ts` 比做一套题目编辑器划算。
-- 只保留最近 50 个 Ping 在列表里，够用且省得做分页。
